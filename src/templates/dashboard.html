@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Quản lý Đơn hàng Gia công Trang sức</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+            padding: 32px 24px;
+        }
+        .dashboard-title {
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .order-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 32px;
+        }
+        .order-table th, .order-table td {
+            padding: 14px 10px;
+            border-bottom: 1px solid #e1e5e9;
+            text-align: center;
+        }
+        .order-table th {
+            background: #f8f9fa;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        .order-table tr:last-child td {
+            border-bottom: none;
+        }
+        .status {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+        .status-wait { background: #ffe082; color: #b28900; }
+        .status-approved { background: #b2f2bb; color: #087f23; }
+        .status-processing { background: #81d4fa; color: #01579b; }
+        .status-done { background: #c8e6c9; color: #256029; }
+        .action-btn {
+            padding: 6px 14px;
+            border-radius: 6px;
+            border: none;
+            background: #d4af37;
+            color: #fff;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 0 2px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .action-btn:hover {
+            background: #bfa133;
+        }
+        @media (max-width: 768px) {
+            .dashboard-container { padding: 12px 2px; }
+            .order-table th, .order-table td { padding: 8px 2px; font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-title">Quản lý Đơn hàng Gia công Trang sức</div>
+        <table class="order-table">
+            <thead>
+                <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Sản phẩm</th>
+                    <th>Trạng thái</th>
+                    <th>Giá vốn</th>
+                    <th>Giá bán</th>
+                    <th>Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>#DH001</td>
+                    <td>Nguyễn Văn A</td>
+                    <td>Nhẫn cưới vàng 18K</td>
+                    <td><span class="status status-wait">Chờ duyệt</span></td>
+                    <td>12,500,000₫</td>
+                    <td>14,000,000₫</td>
+                    <td>
+                        <a href="#" class="action-btn">Xem</a>
+                        <a href="#" class="action-btn">Chỉnh sửa</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>#DH002</td>
+                    <td>Trần Thị B</td>
+                    <td>Dây chuyền kim cương</td>
+                    <td><span class="status status-approved">Đã duyệt</span></td>
+                    <td>25,000,000₫</td>
+                    <td>28,500,000₫</td>
+                    <td>
+                        <a href="#" class="action-btn">Xem</a>
+                        <a href="#" class="action-btn">Chỉnh sửa</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>#DH003</td>
+                    <td>Lê Văn C</td>
+                    <td>Vương miện bạc Ý</td>
+                    <td><span class="status status-processing">Đang gia công</span></td>
+                    <td>8,000,000₫</td>
+                    <td>9,500,000₫</td>
+                    <td>
+                        <a href="#" class="action-btn">Xem</a>
+                        <a href="#" class="action-btn">Chỉnh sửa</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>#DH004</td>
+                    <td>Phạm Thị D</td>
+                    <td>Bông tai đá quý</td>
+                    <td><span class="status status-done">Hoàn thành</span></td>
+                    <td>5,500,000₫</td>
+                    <td>6,800,000₫</td>
+                    <td>
+                        <a href="#" class="action-btn">Xem</a>
+                        <a href="#" class="action-btn">Chỉnh sửa</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

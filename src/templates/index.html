@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jewelry Craft - Gia công trang sức cao cấp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-gem"></i>
+                <span>Jewelry Craft</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Trang chủ</a></li>
+                <li><a href="#collections" class="nav-link">Bộ sưu tập</a></li>
+                <li><a href="#designs" class="nav-link">Mẫu thiết kế</a></li>
+                <li><a href="#blog" class="nav-link">Blog</a></li>
+                <li><a href="#contact" class="nav-link">Liên hệ</a></li>
+                <li><a href="/dashboard" class="nav-link btn-secondary">Dashboard</a></li>
+                <li><a href="/dashboard" class="nav-link btn-primary">Đăng nhập</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Gia công trang sức cao cấp</h1>
+            <p>Chuyên nghiệp - Tận tâm - Chất lượng</p>
+            <div class="hero-buttons">
+                <a href="#collections" class="btn btn-primary">Xem bộ sưu tập</a>
+                <a href="/order" class="btn btn-secondary">Đặt gia công ngay</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="jewelry-showcase">
+                <div class="jewelry-item">
+                    <i class="fas fa-ring"></i>
+                </div>
+                <div class="jewelry-item">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <div class="jewelry-item">
+                    <i class="fas fa-crown"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <h2>Về chúng tôi</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Jewelry Craft là công ty gia công trang sức hàng đầu với hơn 15 năm kinh nghiệm trong lĩnh vực thiết kế và chế tác trang sức cao cấp.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-award"></i>
+                            <h3>Chất lượng cao</h3>
+                            <p>Đảm bảo chất lượng sản phẩm theo tiêu chuẩn quốc tế</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-clock"></i>
+                            <h3>Giao hàng đúng hạn</h3>
+                            <p>Cam kết giao hàng đúng thời gian đã hẹn</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-heart"></i>
+                            <h3>Dịch vụ tận tâm</h3>
+                            <p>Hỗ trợ khách hàng 24/7 với đội ngũ chuyên nghiệp</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections Section -->
+    <section id="collections" class="collections">
+        <div class="container">
+            <h2>Bộ sưu tập nổi bật</h2>
+            <div class="collection-grid">
+                <div class="collection-item">
+                    <div class="collection-image">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <h3>Nhẫn cưới</h3>
+                    <p>Thiết kế độc đáo, phù hợp mọi phong cách</p>
+                    <a href="#" class="btn btn-outline">Xem chi tiết</a>
+                </div>
+                <div class="collection-item">
+                    <div class="collection-image">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3>Dây chuyền</h3>
+                    <p>Nghệ thuật chế tác tinh xảo, đẳng cấp quốc tế</p>
+                    <a href="#" class="btn btn-outline">Xem chi tiết</a>
+                </div>
+                <div class="collection-item">
+                    <div class="collection-image">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Vương miện</h3>
+                    <p>Thiết kế hoàng gia, sang trọng và quý phái</p>
+                    <a href="#" class="btn btn-outline">Xem chi tiết</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <h2>Quy trình gia công</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Tư vấn thiết kế</h3>
+                    <p>Nhân viên kinh doanh tư vấn và trao đổi với khách hàng</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Báo giá</h3>
+                    <p>Gửi báo giá chi tiết và chờ phê duyệt</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Thiết kế 3D</h3>
+                    <p>Nhân viên thiết kế tạo bản vẽ 3D chi tiết</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Gia công</h3>
+                    <p>Thực hiện gia công theo thiết kế đã phê duyệt</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Bàn giao</h3>
+                    <p>Bàn giao sản phẩm và giấy bảo hành</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Liên hệ với chúng tôi</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Điện thoại</h3>
+                            <p>+84 123 456 789</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>info@jewelrycraft.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Địa chỉ</h3>
+                            <p>123 Đường ABC, Quận 1, TP.HCM</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <input type="text" placeholder="Họ và tên" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="tel" placeholder="Số điện thoại" required>
+                        <textarea placeholder="Nội dung tin nhắn" rows="5" required></textarea>
+                        <button type="submit" class="btn btn-primary">Gửi tin nhắn</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Jewelry Craft</h3>
+                    <p>Chuyên gia công trang sức cao cấp với chất lượng quốc tế</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liên kết</h3>
+                    <ul>
+                        <li><a href="#home">Trang chủ</a></li>
+                        <li><a href="#collections">Bộ sưu tập</a></li>
+                        <li><a href="#designs">Mẫu thiết kế</a></li>
+                        <li><a href="#blog">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Dịch vụ</h3>
+                    <ul>
+                        <li><a href="/order">Đặt gia công</a></li>
+                        <li><a href="/tracking">Theo dõi đơn hàng</a></li>
+                        <li><a href="/warranty">Bảo hành</a></li>
+                        <li><a href="/support">Hỗ trợ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Theo dõi</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Jewelry Craft. Tất cả quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html> 
