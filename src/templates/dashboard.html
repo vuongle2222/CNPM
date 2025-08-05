@@ -5,137 +5,381 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Quản lý Đơn hàng Gia công Trang sức</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         .dashboard-container {
-            max-width: 1200px;
-            margin: 40px auto;
-            background: #fff;
-            border-radius: 16px;
-            box-shadow: 0 2px 16px rgba(0,0,0,0.08);
-            padding: 32px 24px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 2rem 0;
         }
-        .dashboard-title {
-            font-size: 2.2rem;
-            color: #2c3e50;
-            margin-bottom: 24px;
+        
+        .dashboard-header {
             text-align: center;
+            margin-bottom: 3rem;
+            padding: 0 2rem;
         }
+        
+        .dashboard-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .dashboard-subtitle {
+            font-family: 'Poppins', sans-serif;
+            color: #6b4f3f;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+        
+        .dashboard-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2c1810;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-family: 'Poppins', sans-serif;
+            color: #6b4f3f;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .order-table-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .table-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c1810;
+        }
+        
+        .add-order-btn {
+            background: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+        
+        .add-order-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.4);
+        }
+        
         .order-table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 32px;
+            font-family: 'Poppins', sans-serif;
         }
-        .order-table th, .order-table td {
-            padding: 14px 10px;
-            border-bottom: 1px solid #e1e5e9;
-            text-align: center;
-        }
+        
         .order-table th {
-            background: #f8f9fa;
-            color: #2c3e50;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #2c1810;
             font-weight: 600;
+            padding: 1.5rem 1rem;
+            text-align: left;
+            border-bottom: 2px solid #e9ecef;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
-        .order-table tr:last-child td {
-            border-bottom: none;
-        }
-        .status {
-            padding: 6px 16px;
-            border-radius: 20px;
+        
+        .order-table td {
+            padding: 1.5rem 1rem;
+            border-bottom: 1px solid #f1f3f4;
+            color: #2c1810;
             font-size: 0.95rem;
-            font-weight: 500;
+        }
+        
+        .order-table tr:hover {
+            background: linear-gradient(135deg, #f8f9fa 0%, #f1f3f4 100%);
+        }
+        
+        .status {
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-wait {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .status-approved {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status-processing {
+            background: linear-gradient(135deg, #d1ecf1 0%, #bee5eb 100%);
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .status-completed {
+            background: linear-gradient(135deg, #d1f2eb 0%, #a8e6cf 100%);
+            color: #0f5132;
+            border: 1px solid #a8e6cf;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .action-btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 25px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
             display: inline-block;
         }
-        .status-wait { background: #ffe082; color: #b28900; }
-        .status-approved { background: #b2f2bb; color: #087f23; }
-        .status-processing { background: #81d4fa; color: #01579b; }
-        .status-done { background: #c8e6c9; color: #256029; }
-        .action-btn {
-            padding: 6px 14px;
-            border-radius: 6px;
-            border: none;
-            background: #d4af37;
-            color: #fff;
-            font-weight: 500;
-            cursor: pointer;
-            margin: 0 2px;
-            text-decoration: none;
-            transition: background 0.2s;
+        
+        .action-btn.view {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
         }
+        
+        .action-btn.edit {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
         .action-btn:hover {
-            background: #bfa133;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
+        
+        .price {
+            font-weight: 600;
+            color: #d4af37;
+        }
+        
         @media (max-width: 768px) {
-            .dashboard-container { padding: 12px 2px; }
-            .order-table th, .order-table td { padding: 8px 2px; font-size: 0.95rem; }
+            .dashboard-title {
+                font-size: 2rem;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-table-container {
+                padding: 1rem;
+            }
+            
+            .order-table {
+                font-size: 0.8rem;
+            }
+            
+            .order-table th,
+            .order-table td {
+                padding: 1rem 0.5rem;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
         }
     </style>
 </head>
 <body>
     <div class="dashboard-container">
-        <div class="dashboard-title">Quản lý Đơn hàng Gia công Trang sức</div>
-        <table class="order-table">
-            <thead>
-                <tr>
-                    <th>Mã đơn</th>
-                    <th>Khách hàng</th>
-                    <th>Sản phẩm</th>
-                    <th>Trạng thái</th>
-                    <th>Giá vốn</th>
-                    <th>Giá bán</th>
-                    <th>Hành động</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>#DH001</td>
-                    <td>Nguyễn Văn A</td>
-                    <td>Nhẫn cưới vàng 18K</td>
-                    <td><span class="status status-wait">Chờ duyệt</span></td>
-                    <td>12,500,000₫</td>
-                    <td>14,000,000₫</td>
-                    <td>
-                        <a href="#" class="action-btn">Xem</a>
-                        <a href="#" class="action-btn">Chỉnh sửa</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td>#DH002</td>
-                    <td>Trần Thị B</td>
-                    <td>Dây chuyền kim cương</td>
-                    <td><span class="status status-approved">Đã duyệt</span></td>
-                    <td>25,000,000₫</td>
-                    <td>28,500,000₫</td>
-                    <td>
-                        <a href="#" class="action-btn">Xem</a>
-                        <a href="#" class="action-btn">Chỉnh sửa</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td>#DH003</td>
-                    <td>Lê Văn C</td>
-                    <td>Vương miện bạc Ý</td>
-                    <td><span class="status status-processing">Đang gia công</span></td>
-                    <td>8,000,000₫</td>
-                    <td>9,500,000₫</td>
-                    <td>
-                        <a href="#" class="action-btn">Xem</a>
-                        <a href="#" class="action-btn">Chỉnh sửa</a>
-                    </td>
-                </tr>
-                <tr>
-                    <td>#DH004</td>
-                    <td>Phạm Thị D</td>
-                    <td>Bông tai đá quý</td>
-                    <td><span class="status status-done">Hoàn thành</span></td>
-                    <td>5,500,000₫</td>
-                    <td>6,800,000₫</td>
-                    <td>
-                        <a href="#" class="action-btn">Xem</a>
-                        <a href="#" class="action-btn">Chỉnh sửa</a>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Dashboard Quản lý Đơn hàng</h1>
+            <p class="dashboard-subtitle">Quản lý quy trình gia công trang sức cao cấp</p>
+        </div>
+        
+        <div class="dashboard-content">
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Chờ duyệt</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Đã duyệt</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="stat-number">15</div>
+                    <div class="stat-label">Đang gia công</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="stat-number">23</div>
+                    <div class="stat-label">Hoàn thành</div>
+                </div>
+            </div>
+            
+            <div class="order-table-container">
+                <div class="table-header">
+                    <h2 class="table-title">Danh sách đơn hàng</h2>
+                    <button class="add-order-btn">
+                        <i class="fas fa-plus"></i> Thêm đơn hàng
+                    </button>
+                </div>
+                
+                <table class="order-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách hàng</th>
+                            <th>Sản phẩm</th>
+                            <th>Trạng thái</th>
+                            <th>Giá vốn</th>
+                            <th>Giá bán</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>#DH001</strong></td>
+                            <td>Nguyễn Văn A</td>
+                            <td>Nhẫn cưới vàng 18K</td>
+                            <td><span class="status status-wait">Chờ duyệt</span></td>
+                            <td class="price">12,500,000₫</td>
+                            <td class="price">14,000,000₫</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="#" class="action-btn view">Xem</a>
+                                    <a href="#" class="action-btn edit">Chỉnh sửa</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#DH002</strong></td>
+                            <td>Trần Thị B</td>
+                            <td>Dây chuyền kim cương</td>
+                            <td><span class="status status-approved">Đã duyệt</span></td>
+                            <td class="price">25,800,000₫</td>
+                            <td class="price">28,500,000₫</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="#" class="action-btn view">Xem</a>
+                                    <a href="#" class="action-btn edit">Chỉnh sửa</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#DH003</strong></td>
+                            <td>Lê Văn C</td>
+                            <td>Vương miện bạc Ý</td>
+                            <td><span class="status status-processing">Đang gia công</span></td>
+                            <td class="price">8,200,000₫</td>
+                            <td class="price">9,500,000₫</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="#" class="action-btn view">Xem</a>
+                                    <a href="#" class="action-btn edit">Chỉnh sửa</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>#DH004</strong></td>
+                            <td>Phạm Thị D</td>
+                            <td>Bông tai đá quý</td>
+                            <td><span class="status status-completed">Hoàn thành</span></td>
+                            <td class="price">6,500,000₫</td>
+                            <td class="price">7,200,000₫</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <a href="#" class="action-btn view">Xem</a>
+                                    <a href="#" class="action-btn edit">Chỉnh sửa</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </body>
 </html>
