@@ -1,0 +1,12 @@
+Thư mục này chứa các hình ảnh cho website:
+
+1. jewelry-hero.jpg - Hình ảnh chính cho hero section
+2. ring.png - Icon nhẫn
+3. necklace.png - Icon dây chuyền  
+4. earrings.png - Icon bông tai
+5. about-jewelry.jpg - Hình ảnh về chúng tôi
+6. ring-collection.jpg - Hình ảnh bộ sưu tập nhẫn
+7. necklace-collection.jpg - Hình ảnh bộ sưu tập dây chuyền
+8. crown-collection.jpg - Hình ảnh bộ sưu tập vương miện
+
+Để sử dụng hình ảnh thực tế, hãy thay thế các file này bằng hình ảnh thực của bạn. 

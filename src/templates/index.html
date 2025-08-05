@@ -6,6 +6,7 @@
     <title>Jewelry Craft - Gia công trang sức cao cấp</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
     <!-- Navigation -->
@@ -35,8 +36,8 @@
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-content">
-            <h1>Gia công trang sức cao cấp</h1>
-            <p>Chuyên nghiệp - Tận tâm - Chất lượng</p>
+            <h1>Gia công trang sức<br><span class="highlight">cao cấp</span></h1>
+            <p class="hero-subtitle">Chuyên nghiệp - Tận tâm - Chất lượng</p>
             <div class="hero-buttons">
                 <a href="#collections" class="btn btn-primary">Xem bộ sưu tập</a>
                 <a href="/order" class="btn btn-secondary">Đặt gia công ngay</a>
@@ -44,14 +45,17 @@
         </div>
         <div class="hero-image">
             <div class="jewelry-showcase">
-                <div class="jewelry-item">
-                    <i class="fas fa-ring"></i>
-                </div>
-                <div class="jewelry-item">
-                    <i class="fas fa-gem"></i>
-                </div>
-                <div class="jewelry-item">
-                    <i class="fas fa-crown"></i>
+                <img src="{{ url_for('static', filename='images/jewelry-hero.jpg') }}" alt="Trang sức cao cấp" class="hero-main-image">
+                <div class="floating-jewelry">
+                    <div class="jewelry-item">
+                        <i class="fas fa-ring"></i>
+                    </div>
+                    <div class="jewelry-item">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <div class="jewelry-item">
+                        <i class="fas fa-crown"></i>
+                    </div>
                 </div>
             </div>
         </div>
@@ -235,7 +239,5 @@
             </div>
         </div>
     </footer>
-
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html> 

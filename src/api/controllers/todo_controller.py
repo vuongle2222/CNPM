@@ -41,7 +41,7 @@ def get_todo(todo_id):
         return jsonify({'message': 'Todo not found'}), 404
     return jsonify(response_schema.dump(todo)), 200
 
-@bp.route('/', methods=['POST'])
+@bp.route('/add', methods=['POST'])
 def create_todo():
     data = request.get_json()
     errors = request_schema.validate(data)
