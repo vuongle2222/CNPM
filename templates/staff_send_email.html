@@ -1,436 +1,123 @@
-{% extends "base.html" %}
-
-{% block content %}
-<style>
-.email-form-header {
-    background: linear-gradient(135deg, #0088cc 0%, #00a0e9 100%);
-    color: white;
-    padding: 40px;
-    border-radius: 20px;
-    margin-bottom: 30px;
-    position: relative;
-    overflow: hidden;
-}
-
-.email-form-header::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-    animation: float 6s ease-in-out infinite;
-}
-
-@keyframes float {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-20px) rotate(180deg); }
-}
-
-.email-form-card {
-    background: white;
-    border-radius: 20px;
-    padding: 30px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-    margin-bottom: 30px;
-    border-top: 5px solid #0088cc;
-    transition: all 0.3s ease;
-}
-
-.email-form-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 25px 50px rgba(0,0,0,0.15);
-}
-
-.email-preview-card {
-    background: #f8f9fa;
-    border-radius: 15px;
-    padding: 30px;
-    margin-bottom: 30px;
-    border: 2px dashed #dee2e6;
-}
-
-.email-preview-header {
-    background: #0088cc;
-    color: white;
-    padding: 15px;
-    border-top-left-radius: 10px;
-    border-top-right-radius: 10px;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.email-preview-body {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-}
-
-.email-preview-footer {
-    text-align: center;
-    margin-top: 20px;
-    color: #6c757d;
-    font-size: 0.9rem;
-}
-
-.btn-send {
-    background: linear-gradient(135deg, #0088cc 0%, #00a0e9 100%);
-    color: white;
-    border: none;
-    border-radius: 50px;
-    padding: 12px 30px;
-    font-weight: bold;
-    transition: all 0.3s ease;
-}
-
-.btn-send:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0, 136, 204, 0.3);
-    color: white;
-}
-
-.btn-cancel {
-    background: #f8f9fa;
-    border: none;
-    border-radius: 50px;
-    padding: 12px 30px;
-    font-weight: bold;
-    transition: all 0.3s ease;
-}
-
-.btn-cancel:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-}
-
-.template-select-card {
-    border: 2px solid #dee2e6;
-    border-radius: 10px;
-    padding: 15px;
-    margin-bottom: 15px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.template-select-card.active {
-    border-color: #0088cc;
-    box-shadow: 0 5px 15px rgba(0, 136, 204, 0.2);
-    transform: translateY(-5px);
-}
-
-.template-select-card:hover:not(.active) {
-    border-color: #adb5bd;
-}
-
-.order-details-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 20px;
-}
-
-.order-details-table td {
-    padding: 10px;
-    border-bottom: 1px solid #dee2e6;
-}
-
-.order-details-table tr:last-child td {
-    border-bottom: none;
-}
-</style>
-
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi email thông báo (Nhân viên) - Celéstine Jewelry</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+    .email-form-header{background:linear-gradient(135deg,#0088cc 0%,#00a0e9 100%);color:#fff;padding:40px;border-radius:20px;margin-bottom:30px;position:relative;overflow:hidden}
+    .email-form-card{background:#fff;border-radius:20px;padding:30px;box-shadow:0 15px 35px rgba(0,0,0,.1);margin-bottom:30px;border-top:5px solid #0088cc;transition:all .3s ease}
+    .email-preview-card{background:#f8f9fa;border-radius:15px;padding:30px;margin-bottom:30px;border:2px dashed #dee2e6}
+    .email-preview-header{background:#0088cc;color:#fff;padding:15px;border-top-left-radius:10px;border-top-right-radius:10px;text-align:center;margin-bottom:20px}
+    .email-preview-body{background:#fff;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,.05)}
+    .email-preview-footer{text-align:center;margin-top:20px;color:#6c757d;font-size:.9rem}
+    .btn-send{background:linear-gradient(135deg,#0088cc 0%,#00a0e9 100%);color:#fff;border:none;border-radius:50px;padding:12px 30px;font-weight:bold;transition:all .3s ease}
+    .btn-send:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,136,204,.3);color:#fff}
+    .btn-cancel{background:#f8f9fa;border:none;border-radius:50px;padding:12px 30px;font-weight:bold;transition:all .3s ease}
+    .btn-cancel:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.1)}
+    .order-details-table{width:100%;border-collapse:collapse;margin-bottom:20px}
+    .order-details-table td{padding:10px;border-bottom:1px solid #dee2e6}
+    .order-details-table tr:last-child td{border-bottom:none}
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 1rem 0;">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="fas fa-gem me-2"></i>Celéstine Jelwery</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="staff_dashboard.html"><i class="fas fa-user-tie me-1"></i>Nhân viên</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt me-1"></i>Đăng nhập</a></li>
+                <li class="nav-item"><a class="nav-link" href="register.html"><i class="fas fa-user-plus me-1"></i>Đăng ký</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
 <div class="email-form-header">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-8">
-                <h1 class="mb-3">
-                    <i class="fas fa-envelope me-3"></i>Gửi email thông báo
-                </h1>
-                <p class="lead opacity-75 mb-0">Thông báo cập nhật đơn hàng #{{ order.id }} cho khách hàng</p>
+                <h1 class="mb-3"><i class="fas fa-envelope me-3"></i>Gửi email thông báo</h1>
+                <p class="lead opacity-75 mb-0">Thông báo cập nhật đơn hàng #1024 cho khách hàng</p>
             </div>
             <div class="col-md-4 text-end">
-                <a href="{{ url_for('staff_view_order', order_id=order.id) }}" class="btn btn-light">
-                    <i class="fas fa-arrow-left me-2"></i>Quay lại chi tiết đơn hàng
-                </a>
+                <a href="staff_order_detail.html" class="btn btn-light"><i class="fas fa-arrow-left me-2"></i>Quay lại chi tiết đơn hàng</a>
             </div>
         </div>
     </div>
 </div>
-
 <div class="container">
     <div class="row">
-        <!-- Email Form -->
         <div class="col-md-6">
             <div class="email-form-card">
                 <h3 class="mb-4">Soạn email thông báo</h3>
-                
-                <form method="POST" action="{{ url_for('send_order_email', order_id=order.id) }}">
-                    <div class="mb-3">
-                        <label for="recipient" class="form-label">Người nhận:</label>
-                        <input type="text" class="form-control" id="recipient" name="recipient" value="{{ order.customer.email }}" readonly>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="subject" class="form-label">Tiêu đề:</label>
-                        <input type="text" class="form-control" id="subject" name="subject" value="[Jewelry Production] Cập nhật đơn hàng #{{ order.id }}" required>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="template" class="form-label">Mẫu email:</label>
-                        <select class="form-select" id="template" name="template" onchange="updateEmailContent()">
-                            <option value="status_update">Cập nhật trạng thái đơn hàng</option>
-                            <option value="order_confirmation">Xác nhận đơn hàng</option>
-                            <option value="order_ready">Đơn hàng đã hoàn thành</option>
-                            <option value="payment_reminder">Nhắc nhở thanh toán</option>
-                            <option value="custom">Mẫu tùy chỉnh</option>
-                        </select>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label for="content" class="form-label">Nội dung:</label>
-                        <textarea class="form-control" id="content" name="content" rows="10" required>Kính gửi {{ order.customer.username }},
+                <form method="POST" action="#">
+                    <div class="mb-3"><label for="recipient" class="form-label">Người nhận:</label><input type="text" class="form-control" id="recipient" name="recipient" value="thao@example.com" readonly></div>
+                    <div class="mb-3"><label for="subject" class="form-label">Tiêu đề:</label><input type="text" class="form-control" id="subject" name="subject" value="[Jewelry Production] Cập nhật đơn hàng #1024" required></div>
+                    <div class="mb-3"><label for="template" class="form-label">Mẫu email:</label><select class="form-select" id="template" name="template" onchange="updateEmailContent()"><option value="status_update">Cập nhật trạng thái đơn hàng</option><option value="order_confirmation">Xác nhận đơn hàng</option><option value="order_ready">Đơn hàng đã hoàn thành</option><option value="payment_reminder">Nhắc nhở thanh toán</option><option value="custom">Mẫu tùy chỉnh</option></select></div>
+                    <div class="mb-3"><label for="content" class="form-label">Nội dung:</label><textarea class="form-control" id="content" name="content" rows="10" required>Kính gửi thao_customer,
 
-Chúng tôi xin thông báo đơn hàng #{{ order.id }} của quý khách đã được cập nhật trạng thái thành "{{ order.status }}".
+Chúng tôi xin thông báo đơn hàng #1024 của quý khách đã được cập nhật trạng thái thành "Đã duyệt".
 
 Chi tiết đơn hàng:
-- Mã đơn hàng: #{{ order.id }}
-- Sản phẩm: {% if order.design_template %}{{ order.design_template.name }}{% else %}Thiết kế riêng{% endif %}
-- Trạng thái: {{ order.status }}
-- Tổng giá trị: {{ "{:,.0f}".format(order.total_cost) }} VNĐ
+- Mã đơn hàng: #1024
+- Sản phẩm: Nhẫn Kim Cương Aurora
+- Trạng thái: Đã duyệt
+- Tổng giá trị: 6,300,000 VNĐ
 
 Nếu quý khách có bất kỳ thắc mắc nào, vui lòng liên hệ với chúng tôi qua email hoặc số điện thoại 0123 456 789.
 
 Trân trọng,
-ĐÁ QUÝ Celéstine Team</textarea>
-                    </div>
-                    
-                    <div class="d-grid gap-2">
-                        <button type="submit" class="btn btn-send">
-                            <i class="fas fa-paper-plane me-2"></i>Gửi email
-                        </button>
-                        <a href="{{ url_for('staff_view_order', order_id=order.id) }}" class="btn btn-cancel">
-                            <i class="fas fa-times me-2"></i>Hủy
-                        </a>
-                    </div>
+ĐÁ QUÝ Celéstine Team</textarea></div>
+                    <div class="d-grid gap-2"><button type="submit" class="btn btn-send"><i class="fas fa-paper-plane me-2"></i>Gửi email</button><a href="staff_order_detail.html" class="btn btn-cancel"><i class="fas fa-times me-2"></i>Hủy</a></div>
                 </form>
             </div>
         </div>
-        
-        <!-- Email Preview -->
         <div class="col-md-6">
             <div class="email-preview-card">
                 <h3 class="mb-4">Xem trước email</h3>
-                
-                <div class="email-preview-header">
-                    <h5 class="mb-0" id="preview-subject">[Jewelry Production] Cập nhật đơn hàng #{{ order.id }}</h5>
-                </div>
-                
+                <div class="email-preview-header"><h5 class="mb-0" id="preview-subject">[Jewelry Production] Cập nhật đơn hàng #1024</h5></div>
                 <div class="email-preview-body" id="preview-content">
-                    <p>Kính gửi {{ order.customer.username }},</p>
-
-                    <p>Chúng tôi xin thông báo đơn hàng #{{ order.id }} của quý khách đã được cập nhật trạng thái thành "{{ order.status }}".</p>
-
+                    <p>Kính gửi thao_customer,</p>
+                    <p>Chúng tôi xin thông báo đơn hàng #1024 của quý khách đã được cập nhật trạng thái thành "Đã duyệt".</p>
                     <p><strong>Chi tiết đơn hàng:</strong></p>
                     <table class="order-details-table">
-                        <tr>
-                            <td><strong>Mã đơn hàng:</strong></td>
-                            <td>#{{ order.id }}</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Sản phẩm:</strong></td>
-                            <td>{% if order.design_template %}{{ order.design_template.name }}{% else %}Thiết kế riêng{% endif %}</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Trạng thái:</strong></td>
-                            <td>{{ order.status }}</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Tổng giá trị:</strong></td>
-                            <td>{{ "{:,.0f}".format(order.total_cost) }} VNĐ</td>
-                        </tr>
+                        <tr><td><strong>Mã đơn hàng:</strong></td><td>#1024</td></tr>
+                        <tr><td><strong>Sản phẩm:</strong></td><td>Nhẫn Kim Cương Aurora</td></tr>
+                        <tr><td><strong>Trạng thái:</strong></td><td>Đã duyệt</td></tr>
+                        <tr><td><strong>Tổng giá trị:</strong></td><td>6,300,000 VNĐ</td></tr>
                     </table>
-
                     <p>Nếu quý khách có bất kỳ thắc mắc nào, vui lòng liên hệ với chúng tôi qua email hoặc số điện thoại 0123 456 789.</p>
-
                     <p>Trân trọng,<br>ĐÁ QUÝ Celéstine Team</p>
                 </div>
-                
-                <div class="email-preview-footer">
-                    <p>© 2025 ĐÁ QUÝ Celéstine. Tất cả quyền được bảo lưu.</p>
-                </div>
+                <div class="email-preview-footer"><p>© 2025 ĐÁ QUÝ Celéstine. Tất cả quyền được bảo lưu.</p></div>
             </div>
-            
             <div class="email-form-card">
                 <h3 class="mb-4">Thông tin đơn hàng</h3>
-                
                 <table class="table table-striped">
-                    <tr>
-                        <td><strong>Mã đơn hàng:</strong></td>
-                        <td>#{{ order.id }}</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Khách hàng:</strong></td>
-                        <td>{{ order.customer.username }}</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Email:</strong></td>
-                        <td>{{ order.customer.email }}</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Sản phẩm:</strong></td>
-                        <td>{% if order.design_template %}{{ order.design_template.name }}{% else %}Thiết kế riêng{% endif %}</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Trạng thái:</strong></td>
-                        <td>
-                            <span class="badge {% if order.status == 'completed' %}bg-success
-                                  {% elif order.status == 'in_production' %}bg-info
-                                  {% elif order.status == 'approved' %}bg-primary
-                                  {% elif order.status == 'cancelled' %}bg-danger
-                                  {% else %}bg-warning{% endif %}">
-                                {{ order.status }}
-                            </span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td><strong>Tổng giá trị:</strong></td>
-                        <td>{{ "{:,.0f}".format(order.total_cost) }} VNĐ</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Ngày tạo:</strong></td>
-                        <td>{{ order.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
-                    </tr>
+                    <tr><td><strong>Mã đơn hàng:</strong></td><td>#1024</td></tr>
+                    <tr><td><strong>Khách hàng:</strong></td><td>thao_customer</td></tr>
+                    <tr><td><strong>Email:</strong></td><td>thao@example.com</td></tr>
+                    <tr><td><strong>Sản phẩm:</strong></td><td>Nhẫn Kim Cương Aurora</td></tr>
+                    <tr><td><strong>Trạng thái:</strong></td><td><span class="badge bg-primary">Đã duyệt</span></td></tr>
+                    <tr><td><strong>Tổng giá trị:</strong></td><td>6,300,000 VNĐ</td></tr>
+                    <tr><td><strong>Ngày tạo:</strong></td><td>11/09/2025 10:15</td></tr>
                 </table>
             </div>
         </div>
     </div>
 </div>
-
+<footer class="bg-dark text-white py-5 mt-5"><div class="container"><div class="text-center"><p class="mb-0">&copy; 2025 ĐÁ QUÝ Celéstine. Tất cả quyền được bảo lưu.</p></div></div></footer>
 <script>
-function updateEmailContent() {
-    const template = document.getElementById('template').value;
-    let content = '';
-    const customerName = '{{ order.customer.username }}';
-    const orderId = '{{ order.id }}';
-    const productName = '{% if order.design_template %}{{ order.design_template.name }}{% else %}Thiết kế riêng{% endif %}';
-    const orderStatus = '{{ order.status }}';
-    const orderTotal = '{{ "{:,.0f}".format(order.total_cost) }} VNĐ';
-    
-    switch(template) {
-        case 'status_update':
-            content = `Kính gửi ${customerName},
-
-Chúng tôi xin thông báo đơn hàng #${orderId} của quý khách đã được cập nhật trạng thái thành "${orderStatus}".
-
-Chi tiết đơn hàng:
-- Mã đơn hàng: #${orderId}
-- Sản phẩm: ${productName}
-- Trạng thái: ${orderStatus}
-- Tổng giá trị: ${orderTotal}
-
-Nếu quý khách có bất kỳ thắc mắc nào, vui lòng liên hệ với chúng tôi qua email hoặc số điện thoại 0123 456 789.
-
-Trân trọng,
-ĐÁ QUÝ Celéstine Team`;
-            break;
-            
-        case 'order_confirmation':
-            content = `Kính gửi ${customerName},
-
-Cảm ơn quý khách đã đặt đơn hàng tại ĐÁ QUÝ Celéstine. Chúng tôi đã nhận được đơn hàng #${orderId} của quý khách.
-
-Chi tiết đơn hàng:
-- Mã đơn hàng: #${orderId}
-- Sản phẩm: ${productName}
-- Tổng giá trị: ${orderTotal}
-
-Đơn hàng của quý khách đang được xử lý. Chúng tôi sẽ liên hệ với quý khách trong thời gian sớm nhất.
-
-Trân trọng,
-ĐÁ QUÝ Celéstine Team`;
-            break;
-            
-        case 'order_ready':
-            content = `Kính gửi ${customerName},
-
-Chúng tôi vui mừng thông báo đơn hàng #${orderId} của quý khách đã hoàn thành và sẵn sàng để giao hàng hoặc nhận tại cửa hàng.
-
-Chi tiết đơn hàng:
-- Mã đơn hàng: #${orderId}
-- Sản phẩm: ${productName}
-- Tổng giá trị: ${orderTotal}
-
-Vui lòng liên hệ với chúng tôi qua số điện thoại 0123 456 789 để sắp xếp thời gian nhận hàng.
-
-Xin chân thành cảm ơn quý khách đã tin tưởng sử dụng dịch vụ của chúng tôi!
-
-Trân trọng,
-ĐÁ QUÝ Celéstine Team`;
-            break;
-            
-        case 'payment_reminder':
-            content = `Kính gửi ${customerName},
-
-Chúng tôi xin thông báo đơn hàng #${orderId} của quý khách đang chờ thanh toán.
-
-Chi tiết đơn hàng:
-- Mã đơn hàng: #${orderId}
-- Sản phẩm: ${productName}
-- Tổng giá trị cần thanh toán: ${orderTotal}
-
-Quý khách vui lòng thực hiện thanh toán để chúng tôi có thể tiếp tục xử lý đơn hàng. Thông tin thanh toán:
-- Ngân hàng: VietComBank
-- Số tài khoản: 1234567890
-- Chủ tài khoản: ĐÁ QUÝ Celéstine
-- Nội dung chuyển khoản: #${orderId} ${customerName}
-
-Nếu quý khách đã thanh toán, vui lòng bỏ qua thông báo này.
-
-Trân trọng,
-ĐÁ QUÝ Celéstine Team`;
-            break;
-            
-        case 'custom':
-            content = `Kính gửi ${customerName},
-
-[Nhập nội dung tùy chỉnh tại đây]
-
-Chi tiết đơn hàng:
-- Mã đơn hàng: #${orderId}
-- Sản phẩm: ${productName}
-- Trạng thái: ${orderStatus}
-- Tổng giá trị: ${orderTotal}
-
-Trân trọng,
-ĐÁ QUÝ Celéstine Team`;
-            break;
-    }
-    
-    document.getElementById('content').value = content;
-    updatePreview();
-}
-
-function updatePreview() {
-    const subject = document.getElementById('subject').value;
-    let content = document.getElementById('content').value;
-    
-    // Convert text content to HTML with paragraphs and line breaks
-    content = content.split('\n\n').map(para => `<p>${para}</p>`).join('');
-    content = content.replace(/\n/g, '<br>');
-    
-    // Update the preview
-    document.getElementById('preview-subject').textContent = subject;
-    document.getElementById('preview-content').innerHTML = content;
-}
-
-// Initialize preview when page loads
-document.addEventListener('DOMContentLoaded', function() {
-    updatePreview();
-    
-    // Add event listeners to update preview in real time
-    document.getElementById('subject').addEventListener('input', updatePreview);
-    document.getElementById('content').addEventListener('input', updatePreview);
-});
+function updateEmailContent(){const e=document.getElementById('template').value;let t='';const n='thao_customer',o='#1024',a='Nhẫn Kim Cương Aurora',d='Đã duyệt',l='6,300,000 VNĐ';switch(e){case'status_update':t=`Kính gửi ${n},\n\nChúng tôi xin thông báo đơn hàng ${o} của quý khách đã được cập nhật trạng thái thành "${d}".\n\nChi tiết đơn hàng:\n- Mã đơn hàng: ${o}\n- Sản phẩm: ${a}\n- Trạng thái: ${d}\n- Tổng giá trị: ${l}\n\nNếu quý khách có bất kỳ thắc mắc nào, vui lòng liên hệ với chúng tôi qua email hoặc số điện thoại 0123 456 789.\n\nTrân trọng,\nĐÁ QUÝ Celéstine Team`;break;case'order_confirmation':t=`Kính gửi ${n},\n\nCảm ơn quý khách đã đặt đơn hàng tại ĐÁ QUÝ Celéstine. Chúng tôi đã nhận được đơn hàng ${o} của quý khách.\n\nChi tiết đơn hàng:\n- Mã đơn hàng: ${o}\n- Sản phẩm: ${a}\n- Tổng giá trị: ${l}\n\nĐơn hàng của quý khách đang được xử lý. Chúng tôi sẽ liên hệ với quý khách trong thời gian sớm nhất.\n\nTrân trọng,\nĐÁ QUÝ Celéstine Team`;break;case'order_ready':t=`Kính gửi ${n},\n\nChúng tôi vui mừng thông báo đơn hàng ${o} của quý khách đã hoàn thành và sẵn sàng để giao hàng hoặc nhận tại cửa hàng.\n\nChi tiết đơn hàng:\n- Mã đơn hàng: ${o}\n- Sản phẩm: ${a}\n- Tổng giá trị: ${l}\n\nVui lòng liên hệ với chúng tôi qua số điện thoại 0123 456 789 để sắp xếp thời gian nhận hàng.\n\nXin chân thành cảm ơn quý khách đã tin tưởng sử dụng dịch vụ của chúng tôi!\n\nTrân trọng,\nĐÁ QUÝ Celéstine Team`;break;case'payment_reminder':t=`Kính gửi ${n},\n\nChúng tôi xin thông báo đơn hàng ${o} của quý khách đang chờ thanh toán.\n\nChi tiết đơn hàng:\n- Mã đơn hàng: ${o}\n- Sản phẩm: ${a}\n- Tổng giá trị cần thanh toán: ${l}\n\nQuý khách vui lòng thực hiện thanh toán để chúng tôi có thể tiếp tục xử lý đơn hàng. Thông tin thanh toán:\n- Ngân hàng: VietComBank\n- Số tài khoản: 1234567890\n- Chủ tài khoản: ĐÁ QUÝ Celéstine\n- Nội dung chuyển khoản: ${o} ${n}\n\nNếu quý khách đã thanh toán, vui lòng bỏ qua thông báo này.\n\nTrân trọng,\nĐÁ QUÝ Celéstine Team`;break;case'custom':t=`Kính gửi ${n},\n\n[Nhập nội dung tùy chỉnh tại đây]\n\nChi tiết đơn hàng:\n- Mã đơn hàng: ${o}\n- Sản phẩm: ${a}\n- Trạng thái: ${d}\n- Tổng giá trị: ${l}\n\nTrân trọng,\nĐÁ QUÝ Celéstine Team`}document.getElementById('content').value=t,updatePreview()}
+function updatePreview(){const e=document.getElementById('subject').value;let t=document.getElementById('content').value;t=t.split('\n\n').map(e=>`<p>${e}</p>`).join(''),t=t.replace(/\n/g,'<br>'),document.getElementById('preview-subject').textContent=e,document.getElementById('preview-content').innerHTML=t}
+document.addEventListener('DOMContentLoaded',function(){updatePreview();document.getElementById('subject').addEventListener('input',updatePreview);document.getElementById('content').addEventListener('input',updatePreview)});
 </script>
-{% endblock %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
