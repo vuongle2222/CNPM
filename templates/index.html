@@ -1,6 +1,11 @@
-{% extends "base.html" %}
-
-{% block content %}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Celéstine Jewelry - Trang chủ</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 <style>
 .hero-section {
     background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
@@ -159,22 +164,37 @@
     animation: fadeInUp 0.8s ease forwards;
 }
 </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); box-shadow: 0 4px 6px rgba(0,0,0,0.1); padding: 1rem 0;">
+    <div class="container">
+        <a class="navbar-brand" href="index.html"><i class="fas fa-gem me-2"></i>Celéstine Jelwery</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html"><i class="fas fa-home me-1"></i>Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="all_designs.html"><i class="fas fa-gem me-1"></i>Mẫu thiết kế</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                <li class="nav-item"><a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt me-1"></i>Đăng nhập</a></li>
+                <li class="nav-item"><a class="nav-link" href="register.html"><i class="fas fa-user-plus me-1"></i>Đăng ký</a></li>
+            </ul>
+        </div>
+    </div>
+  </nav>
+  <div class="container mt-4">
 
 <!-- Hero Section -->
 <div class="hero-section">
     <div class="hero-content">
-        <h1 class="display-3 mb-4" style="font-weight: bold;">💎 ĐÁ QUÝ LONG THÀNH</h1>
+        <h1 class="display-3 mb-4" style="font-weight: bold;">Celéstine Jewelry</h1>
         <p class="lead mb-4" style="font-size: 1.3rem;">Hệ thống quản lý đặt gia công trang sức chuyên nghiệp</p>
         <p class="mb-5">Tạo ra những tác phẩm trang sức độc đáo với công nghệ hiện đại và tay nghề thủ công tinh xảo</p>
-        {% if not current_user.is_authenticated %}
-        <a class="btn btn-light btn-lg px-5 py-3" href="{{ url_for('register') }}" style="border-radius: 30px; font-weight: bold;">
+        <a class="btn btn-light btn-lg px-5 py-3" href="register.html" style="border-radius: 30px; font-weight: bold;">
             🚀 Bắt đầu ngay
         </a>
-        {% else %}
-        <a class="btn btn-light btn-lg px-5 py-3" href="{{ url_for('new_order') }}" style="border-radius: 30px; font-weight: bold;">
-            ✨ Tạo đơn hàng mới
-        </a>
-        {% endif %}
     </div>
 </div>
 
@@ -236,60 +256,115 @@
         </div>
     </div>
 </div>
-
-{% if designs %}
 <!-- Designs Section -->
 <div class="section-title mt-5">
     <h2>💎 Mẫu thiết kế nổi bật</h2>
 </div>
 
 <div class="row">
-    {% for design in designs %}
     <div class="col-md-4 mb-4">
         <div class="design-card">
             <div class="design-card-body">
                 <div class="d-flex justify-content-between align-items-start mb-3">
-                    <h5 class="card-title font-weight-bold" style="color: #333;">{{ design.name }}</h5>
-                    <span class="badge badge-primary" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">⭐ Premium</span>
+                    <h5 class="card-title" style="color: #333;">Nhẫn Kim Cương Aurora</h5>
+                    <span class="badge" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">⭐ Premium</span>
                 </div>
-                
-                <p class="card-text text-muted mb-3">{{ design.description }}</p>
-                
-                <div class="price-tag mb-3">
-                    💰 {{ "{:,.0f}".format(design.labor_cost) }} VNĐ
-                </div>
-                
-                {% if design.stone_cost > 0 %}
-                <p class="text-muted small mb-3">
-                    <i class="fas fa-gem"></i> Phí đá quý: {{ "{:,.0f}".format(design.stone_cost) }} VNĐ
-                </p>
-                {% endif %}
-                
+                <p class="text-muted mb-3">Thiết kế tinh xảo với kim cương thiên nhiên 4ly6, đính vi quanh đai.</p>
+                <div class="price-tag mb-3">💰 2,500,000 VNĐ</div>
                 <div class="d-flex justify-content-between align-items-center">
-                    {% if current_user.is_authenticated and current_user.role == 'customer' %}
-                    <a href="{{ url_for('new_order') }}" class="btn btn-gradient">
-                        🛒 Đặt gia công
-                    </a>
-                    {% else %}
-                    <a href="{{ url_for('login') }}" class="btn btn-gradient">
-                        👆 Đăng nhập để đặt hàng
-                    </a>
-                    {% endif %}
-                    <a href="{{ url_for('design_detail', design_id=design.id) }}" class="btn btn-outline-primary">
-                        👁️ Xem chi tiết
-                    </a>
+                    <a href="login.html" class="btn btn-gradient">👆 Đăng nhập để đặt hàng</a>
+                    <a href="customer_design_detail.html" class="btn btn-outline-primary">👁️ Xem chi tiết</a>
                 </div>
-                <div class="mt-2 text-end">
-                    <small class="text-muted">
-                        <i class="fas fa-clock"></i> 7-14 ngày
-                    </small>
-                </div>
+                <div class="mt-2 text-end"><small class="text-muted"><i class="fas fa-clock"></i> 7-14 ngày</small></div>
             </div>
         </div>
     </div>
-    {% endfor %}
+    <div class="col-md-4 mb-4">
+        <div class="design-card">
+            <div class="design-card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h5 class="card-title" style="color: #333;">Dây Chuyền Emerald Luxe</h5>
+                    <span class="badge" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">⭐ Premium</span>
+                </div>
+                <p class="text-muted mb-3">Mặt dây emerald cắt giác chuẩn, ánh xanh sang trọng.</p>
+                <div class="price-tag mb-3">💰 3,800,000 VNĐ</div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="login.html" class="btn btn-gradient">👆 Đăng nhập để đặt hàng</a>
+                    <a href="customer_design_detail.html" class="btn btn-outline-primary">👁️ Xem chi tiết</a>
+                </div>
+                <div class="mt-2 text-end"><small class="text-muted"><i class="fas fa-clock"></i> 10-15 ngày</small></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="design-card">
+            <div class="design-card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h5 class="card-title" style="color: #333;">Bông Tai Pearl Classic</h5>
+                    <span class="badge" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">⭐ Premium</span>
+                </div>
+                <p class="text-muted mb-3">Ngọc trai Akoya 7-7.5mm, dáng cổ điển, phù hợp mọi dịp.</p>
+                <div class="price-tag mb-3">💰 1,200,000 VNĐ</div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="login.html" class="btn btn-gradient">👆 Đăng nhập để đặt hàng</a>
+                    <a href="customer_design_detail.html" class="btn btn-outline-primary">👁️ Xem chi tiết</a>
+                </div>
+                <div class="mt-2 text-end"><small class="text-muted"><i class="fas fa-clock"></i> 5-10 ngày</small></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="design-card">
+            <div class="design-card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h5 class="card-title" style="color: #333;">Lắc Tay Ruby Royale</h5>
+                    <span class="badge" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">⭐ Premium</span>
+                </div>
+                <p class="text-muted mb-3">Đính ruby thiên nhiên, phối vàng 18K, phong cách quý phái.</p>
+                <div class="price-tag mb-3">💰 4,600,000 VNĐ</div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="login.html" class="btn btn-gradient">👆 Đăng nhập để đặt hàng</a>
+                    <a href="customer_design_detail.html" class="btn btn-outline-primary">👁️ Xem chi tiết</a>
+                </div>
+                <div class="mt-2 text-end"><small class="text-muted"><i class="fas fa-clock"></i> 10-20 ngày</small></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="design-card">
+            <div class="design-card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h5 class="card-title" style="color: #333;">Nhẫn Sapphire Sky</h5>
+                    <span class="badge" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">⭐ Premium</span>
+                </div>
+                <p class="text-muted mb-3">Sapphire xanh biển 5ly2, đính vi hai bên, khung chắc chắn.</p>
+                <div class="price-tag mb-3">💰 3,100,000 VNĐ</div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="login.html" class="btn btn-gradient">👆 Đăng nhập để đặt hàng</a>
+                    <a href="customer_design_detail.html" class="btn btn-outline-primary">👁️ Xem chi tiết</a>
+                </div>
+                <div class="mt-2 text-end"><small class="text-muted"><i class="fas fa-clock"></i> 7-12 ngày</small></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="design-card">
+            <div class="design-card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h5 class="card-title" style="color: #333;">Vòng Cổ Diamond Halo</h5>
+                    <span class="badge" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">⭐ Premium</span>
+                </div>
+                <p class="text-muted mb-3">Mặt kim cương 5ly viền halo, tỏa sáng mọi ánh nhìn.</p>
+                <div class="price-tag mb-3">💰 5,900,000 VNĐ</div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <a href="login.html" class="btn btn-gradient">👆 Đăng nhập để đặt hàng</a>
+                    <a href="customer_design_detail.html" class="btn btn-outline-primary">👁️ Xem chi tiết</a>
+                </div>
+                <div class="mt-2 text-end"><small class="text-muted"><i class="fas fa-clock"></i> 12-20 ngày</small></div>
+            </div>
+        </div>
+    </div>
 </div>
-{% endif %}
 
 <!-- Process Section -->
 <div class="section-title mt-5">
@@ -339,18 +414,12 @@
 <div class="text-center py-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 15px;">
     <h2 class="mb-3">Sẵn sàng tạo ra tác phẩm của riêng bạn?</h2>
     <p class="lead mb-4">Hãy để chúng tôi biến ý tưởng của bạn thành hiện thực</p>
-    {% if not current_user.is_authenticated %}
-    <a href="{{ url_for('register') }}" class="btn btn-gradient btn-lg px-5 py-3 me-3">
+    <a href="register.html" class="btn btn-gradient btn-lg px-5 py-3 me-3">
         🚀 Đăng ký ngay
     </a>
-    <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg px-5 py-3" style="border-radius: 25px;">
+    <a href="login.html" class="btn btn-outline-primary btn-lg px-5 py-3" style="border-radius: 25px;">
         👋 Đăng nhập
     </a>
-    {% else %}
-    <a href="{{ url_for('new_order') }}" class="btn btn-gradient btn-lg px-5 py-3">
-        ✨ Bắt đầu đặt hàng
-    </a>
-    {% endif %}
 </div>
 
 <script>
@@ -363,5 +432,37 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-
-{% endblock %}
+<footer class="bg-dark text-white py-5 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h5><i class="fas fa-gem me-2"></i>ĐÁ QUÝ Celéstine</h5>
+                <p class="text-muted">Hệ thống quản lý đặt gia công trang sức chuyên nghiệp, tạo ra những tác phẩm độc đáo và tinh xảo.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Liên hệ</h5>
+                <p class="text-muted">
+                    <i class="fas fa-phone me-2"></i>0123 456 789<br>
+                    <i class="fas fa-envelope me-2"></i>info@jewelryproduction.com<br>
+                    <i class="fas fa-map-marker-alt me-2"></i>123 Đường ABC, TP.HCM
+                </p>
+            </div>
+            <div class="col-md-4">
+                <h5>Theo dõi chúng tôi</h5>
+                <div class="social-links">
+                    <a href="#" class="text-white me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                    <a href="#" class="text-white me-3"><i class="fab fa-youtube fa-lg"></i></a>
+                </div>
+            </div>
+        </div>
+        <hr class="my-4">
+        <div class="text-center">
+            <p class="mb-0">&copy; 2025 ĐÁ QUÝ Celéstine. Tất cả quyền được bảo lưu.</p>
+        </div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</div>
+</body>
+</html>

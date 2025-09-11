@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ĐÁ QUÝ LONG THÀNH</title>
+    <title>Celéstine Jelwery</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -33,8 +33,8 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
         <div class="container">
-            <a class="navbar-brand" href="/">
-                <i class="fas fa-gem me-2"></i>VÀNG BẠC ĐÁ QUÝ LONG THÀNH
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-gem me-2"></i>Celéstine Jelwery
             </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
@@ -42,65 +42,38 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link" href="/">
+                        <a class="nav-link" href="index.html">
                             <i class="fas fa-home me-1"></i>Trang chủ
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ url_for('all_designs') }}">
+                        <a class="nav-link" href="all_designs.html">
                             <i class="fas fa-gem me-1"></i>Mẫu thiết kế
                         </a>
                     </li>
                 </ul>
                 <ul class="navbar-nav">
-                    {% if current_user.is_authenticated %}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for('dashboard') }}">
-                                <i class="fas fa-tachometer-alt me-1"></i>Dashboard
-                            </a>
-                        </li>
-                        {% if current_user.role == 'admin' %}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for('admin') }}">
-                                <i class="fas fa-cog me-1"></i>Quản trị
-                            </a>
-                        </li>
-                        {% endif %}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for('logout') }}">
-                                <i class="fas fa-sign-out-alt me-1"></i>Đăng xuất
-                            </a>
-                        </li>
-                    {% else %}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for('login') }}">
-                                <i class="fas fa-sign-in-alt me-1"></i>Đăng nhập
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ url_for('register') }}">
-                                <i class="fas fa-user-plus me-1"></i>Đăng ký
-                            </a>
-                        </li>
-                    {% endif %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html">
+                            <i class="fas fa-sign-in-alt me-1"></i>Đăng nhập
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html">
+                            <i class="fas fa-user-plus me-1"></i>Đăng ký
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
     </nav>
 
     <div class="container mt-4">
-        {% with messages = get_flashed_messages() %}
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="alert alert-success alert-dismissible fade show" role="alert" style="border-radius: 10px; border: none; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
-                        <i class="fas fa-check-circle me-2"></i>{{ message }}
-                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-                    </div>
-                {% endfor %}
-            {% endif %}
-        {% endwith %}
-
-        {% block content %}{% endblock %}
+        <!-- Nội dung trang đặt tại đây (trang tĩnh) -->
+        <div class="p-5 bg-light rounded-3">
+            <h1 class="display-6">Trang cơ sở</h1>
+            <p class="lead mb-0">Đây là phiên bản HTML tĩnh của giao diện. Sử dụng các trang như index.html, all_designs.html, v.v.</p>
+        </div>
     </div>
 
     <!-- Footer -->
@@ -108,7 +81,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-4">
-                    <h5><i class="fas fa-gem me-2"></i>ĐÁ QUÝ LONG THÀNH</h5>
+                    <h5><i class="fas fa-gem me-2"></i>ĐÁ QUÝ Celéstine</h5>
                     <p class="text-muted">Hệ thống quản lý đặt gia công trang sức chuyên nghiệp, tạo ra những tác phẩm độc đáo và tinh xảo.</p>
                 </div>
                 <div class="col-md-4">
@@ -130,7 +103,7 @@
             </div>
             <hr class="my-4">
             <div class="text-center">
-                <p class="mb-0">&copy; 2025 ĐÁ QUÝ LONG THÀNH. Tất cả quyền được bảo lưu.</p>
+                <p class="mb-0">&copy; 2025 ĐÁ QUÝ Celéstine. Tất cả quyền được bảo lưu.</p>
             </div>
         </div>
     </footer>
