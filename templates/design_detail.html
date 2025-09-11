@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.design-detail-header {
+    background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.design-image {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.no-image-placeholder {
+    width: 100%;
+    height: 300px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #adb5bd;
+}
+
+.design-detail-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+}
+
+.price-tag {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #28a745;
+}
+
+.created-date {
+    display: inline-block;
+    padding: 8px 15px;
+    background-color: #f8f9fa;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: #6c757d;
+}
+</style>
+
+<!-- Design Detail Header -->
+<div class="design-detail-header">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h1 class="mb-2">
+                <i class="fas fa-gem me-3"></i>{{ design.name }}
+            </h1>
+            <p class="mb-0 opacity-75">Chi tiết mẫu thiết kế trang sức</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ url_for('admin') }}" class="btn btn-light">
+                <i class="fas fa-arrow-left me-2"></i>Quay lại
+            </a>
+            <a href="{{ url_for('edit_design', design_id=design.id) }}" class="btn btn-warning">
+                <i class="fas fa-edit me-2"></i>Chỉnh sửa
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Design Image -->
+    <div class="col-md-6 mb-4">
+        {% if design.image %}
+            <img src="{{ url_for('static', filename='uploads/' ~ design.image) }}" alt="{{ design.name }}" class="design-image">
+        {% else %}
+            <div class="no-image-placeholder">
+                <i class="fas fa-gem"></i>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Design Information -->
+    <div class="col-md-6">
+        <div class="design-detail-card">
+            <h4 class="mb-4"><i class="fas fa-info-circle me-2"></i>Thông tin chi tiết</h4>
+            
+            <div class="mb-3">
+                <label class="text-muted d-block">Tên mẫu thiết kế:</label>
+                <h5>{{ design.name }}</h5>
+            </div>
+            
+            <div class="mb-3">
+                <label class="text-muted d-block">Mô tả:</label>
+                <p>{{ design.description or "Không có mô tả" }}</p>
+            </div>
+            
+            <div class="mb-3">
+                <label class="text-muted d-block">Ngày tạo:</label>
+                <span class="created-date">
+                    <i class="fas fa-calendar-alt me-2"></i>{{ design.created_at.strftime('%d/%m/%Y') }}
+                </span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pricing Information -->
+    <div class="col-md-12">
+        <div class="design-detail-card">
+            <h4 class="mb-4"><i class="fas fa-tag me-2"></i>Thông tin giá</h4>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card p-4 text-center">
+                        <h5 class="text-primary">Tiền công</h5>
+                        <div class="price-tag">{{ "{:,.0f}".format(design.labor_cost) }} VNĐ</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 text-center">
+                        <h5 class="text-info">Tiền đá</h5>
+                        <div class="price-tag">{{ "{:,.0f}".format(design.stone_cost) }} VNĐ</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-4 text-center">
+                        <h5 class="text-success">Tổng chi phí</h5>
+                        <div class="price-tag">{{ "{:,.0f}".format(design.labor_cost + design.stone_cost) }} VNĐ</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

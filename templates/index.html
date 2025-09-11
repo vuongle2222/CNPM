@@ -1,0 +1,367 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 80px 0;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+    opacity: 0.3;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.feature-card {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.design-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border: none;
+    height: 100%;
+}
+
+.design-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.design-card-body {
+    padding: 25px;
+}
+
+.price-tag {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 25px;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.btn-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 25px;
+    padding: 12px 30px;
+    color: white;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    color: white;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.section-title h2 {
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.section-title::after {
+    content: '';
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: block;
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+.stats-section {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 60px 0;
+    margin: 80px 0;
+    border-radius: 15px;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 20px;
+}
+
+.stat-number {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #667eea;
+    display: block;
+}
+
+.stat-label {
+    color: #666;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-on-scroll {
+    animation: fadeInUp 0.8s ease forwards;
+}
+</style>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="display-3 mb-4" style="font-weight: bold;">💎 ĐÁ QUÝ LONG THÀNH</h1>
+        <p class="lead mb-4" style="font-size: 1.3rem;">Hệ thống quản lý đặt gia công trang sức chuyên nghiệp</p>
+        <p class="mb-5">Tạo ra những tác phẩm trang sức độc đáo với công nghệ hiện đại và tay nghề thủ công tinh xảo</p>
+        {% if not current_user.is_authenticated %}
+        <a class="btn btn-light btn-lg px-5 py-3" href="{{ url_for('register') }}" style="border-radius: 30px; font-weight: bold;">
+            🚀 Bắt đầu ngay
+        </a>
+        {% else %}
+        <a class="btn btn-light btn-lg px-5 py-3" href="{{ url_for('new_order') }}" style="border-radius: 30px; font-weight: bold;">
+            ✨ Tạo đơn hàng mới
+        </a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="stats-section">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="stat-item">
+                <span class="stat-number">500+</span>
+                <div class="stat-label">Đơn hàng hoàn thành</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-item">
+                <span class="stat-number">50+</span>
+                <div class="stat-label">Mẫu thiết kế</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-item">
+                <span class="stat-number">99%</span>
+                <div class="stat-label">Khách hàng hài lòng</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-item">
+                <span class="stat-number">5⭐</span>
+                <div class="stat-label">Đánh giá chất lượng</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="section-title">
+    <h2>Dịch vụ của chúng tôi</h2>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4 mb-4">
+        <div class="feature-card text-center">
+            <div class="feature-icon">⚒️</div>
+            <h4 class="mb-3">Dịch vụ gia công</h4>
+            <p class="text-muted">Chúng tôi cung cấp dịch vụ gia công trang sức chất lượng cao với đội ngũ thợ kim hoàn giàu kinh nghiệm hơn 20 năm.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="feature-card text-center">
+            <div class="feature-icon">🎨</div>
+            <h4 class="mb-3">Thiết kế 3D</h4>
+            <p class="text-muted">Thiết kế 3D chuyên nghiệp với công nghệ CAD hiện đại giúp khách hàng hình dung rõ sản phẩm trước khi gia công.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="feature-card text-center">
+            <div class="feature-icon">🛡️</div>
+            <h4 class="mb-3">Bảo hành chất lượng</h4>
+            <p class="text-muted">Cam kết bảo hành và chất lượng sản phẩm theo tiêu chuẩn quốc tế với chính sách đổi trả linh hoạt.</p>
+        </div>
+    </div>
+</div>
+
+{% if designs %}
+<!-- Designs Section -->
+<div class="section-title mt-5">
+    <h2>💎 Mẫu thiết kế nổi bật</h2>
+</div>
+
+<div class="row">
+    {% for design in designs %}
+    <div class="col-md-4 mb-4">
+        <div class="design-card">
+            <div class="design-card-body">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h5 class="card-title font-weight-bold" style="color: #333;">{{ design.name }}</h5>
+                    <span class="badge badge-primary" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none;">⭐ Premium</span>
+                </div>
+                
+                <p class="card-text text-muted mb-3">{{ design.description }}</p>
+                
+                <div class="price-tag mb-3">
+                    💰 {{ "{:,.0f}".format(design.labor_cost) }} VNĐ
+                </div>
+                
+                {% if design.stone_cost > 0 %}
+                <p class="text-muted small mb-3">
+                    <i class="fas fa-gem"></i> Phí đá quý: {{ "{:,.0f}".format(design.stone_cost) }} VNĐ
+                </p>
+                {% endif %}
+                
+                <div class="d-flex justify-content-between align-items-center">
+                    {% if current_user.is_authenticated and current_user.role == 'customer' %}
+                    <a href="{{ url_for('new_order') }}" class="btn btn-gradient">
+                        🛒 Đặt gia công
+                    </a>
+                    {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-gradient">
+                        👆 Đăng nhập để đặt hàng
+                    </a>
+                    {% endif %}
+                    <a href="{{ url_for('design_detail', design_id=design.id) }}" class="btn btn-outline-primary">
+                        👁️ Xem chi tiết
+                    </a>
+                </div>
+                <div class="mt-2 text-end">
+                    <small class="text-muted">
+                        <i class="fas fa-clock"></i> 7-14 ngày
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Process Section -->
+<div class="section-title mt-5">
+    <h2>🔄 Quy trình làm việc</h2>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-2 text-center mb-3">
+        <div class="feature-card" style="padding: 20px;">
+            <div style="font-size: 2rem; margin-bottom: 10px;">📝</div>
+            <h6>1. Đặt yêu cầu</h6>
+        </div>
+    </div>
+    <div class="col-md-2 text-center mb-3">
+        <div class="feature-card" style="padding: 20px;">
+            <div style="font-size: 2rem; margin-bottom: 10px;">💬</div>
+            <h6>2. Tư vấn</h6>
+        </div>
+    </div>
+    <div class="col-md-2 text-center mb-3">
+        <div class="feature-card" style="padding: 20px;">
+            <div style="font-size: 2rem; margin-bottom: 10px;">💰</div>
+            <h6>3. Báo giá</h6>
+        </div>
+    </div>
+    <div class="col-md-2 text-center mb-3">
+        <div class="feature-card" style="padding: 20px;">
+            <div style="font-size: 2rem; margin-bottom: 10px;">🎨</div>
+            <h6>4. Thiết kế 3D</h6>
+        </div>
+    </div>
+    <div class="col-md-2 text-center mb-3">
+        <div class="feature-card" style="padding: 20px;">
+            <div style="font-size: 2rem; margin-bottom: 10px;">⚒️</div>
+            <h6>5. Gia công</h6>
+        </div>
+    </div>
+    <div class="col-md-2 text-center mb-3">
+        <div class="feature-card" style="padding: 20px;">
+            <div style="font-size: 2rem; margin-bottom: 10px;">🎁</div>
+            <h6>6. Bàn giao</h6>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="text-center py-5" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 15px;">
+    <h2 class="mb-3">Sẵn sàng tạo ra tác phẩm của riêng bạn?</h2>
+    <p class="lead mb-4">Hãy để chúng tôi biến ý tưởng của bạn thành hiện thực</p>
+    {% if not current_user.is_authenticated %}
+    <a href="{{ url_for('register') }}" class="btn btn-gradient btn-lg px-5 py-3 me-3">
+        🚀 Đăng ký ngay
+    </a>
+    <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg px-5 py-3" style="border-radius: 25px;">
+        👋 Đăng nhập
+    </a>
+    {% else %}
+    <a href="{{ url_for('new_order') }}" class="btn btn-gradient btn-lg px-5 py-3">
+        ✨ Bắt đầu đặt hàng
+    </a>
+    {% endif %}
+</div>
+
+<script>
+// Add smooth scrolling animation
+document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.feature-card, .design-card');
+    cards.forEach((card, index) => {
+        card.style.animationDelay = (index * 0.1) + 's';
+        card.classList.add('animate-on-scroll');
+    });
+});
+</script>
+
+{% endblock %}

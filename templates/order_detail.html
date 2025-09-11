@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="order-detail-header">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h2 class="mb-0">
+                    <i class="fas fa-file-invoice me-2"></i>Chi tiết đơn hàng #{{ order.id }}
+                </h2>
+                <p class="text-muted">Tạo ngày: {{ order.created_at.strftime('%d/%m/%Y %H:%M') }}</p>
+            </div>
+            <div class="col-md-4 text-md-end">
+                <span class="order-status 
+                      {% if order.status == 'completed' %}badge bg-success{% 
+                      elif order.status == 'in_progress' %}badge bg-warning{% 
+                      else %}badge bg-secondary{% endif %} p-2">
+                    <i class="fas fa-circle me-1"></i>
+                    {% if order.status == 'completed' %}Đã hoàn thành
+                    {% elif order.status == 'in_progress' %}Đang xử lý
+                    {% else %}Chờ xác nhận
+                    {% endif %}
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-lg-7">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Thông tin đơn hàng
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <label class="form-label text-muted mb-1">Khách hàng</label>
+                                <div class="fw-bold">{{ order.customer.username }}</div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-muted mb-1">Email</label>
+                                <div class="fw-bold">{{ order.customer.email }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <label class="form-label text-muted mb-1">Ngày đặt hàng</label>
+                                <div class="fw-bold">{{ order.created_at.strftime('%d/%m/%Y') }}</div>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label text-muted mb-1">Trạng thái</label>
+                                <div class="fw-bold">
+                                    {% if order.status == 'completed' %}Đã hoàn thành
+                                    {% elif order.status == 'in_progress' %}Đang xử lý
+                                    {% else %}Chờ xác nhận
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-gem me-2"></i>Chi tiết sản phẩm
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if order.design_template %}
+                        <div class="mb-4">
+                            <label class="form-label text-muted mb-1">Mẫu thiết kế</label>
+                            <div class="fw-bold">{{ order.design_template.name }}</div>
+                            <div class="text-muted mt-2">{{ order.design_template.description }}</div>
+                        </div>
+                        {% if order.design_template.image %}
+                            <div class="mb-4 text-center">
+                                <img src="{{ url_for('static', filename='uploads/' ~ order.design_template.image) }}" 
+                                    alt="{{ order.design_template.name }}" 
+                                    class="img-fluid rounded" style="max-height: 200px;">
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <div class="mb-4">
+                            <label class="form-label text-muted mb-1">Thiết kế riêng</label>
+                            <div class="alert alert-info">
+                                <i class="fas fa-pencil-ruler me-2"></i>Thiết kế tùy chỉnh
+                            </div>
+                            <div class="mt-2">{{ order.custom_design_desc }}</div>
+                        </div>
+                    {% endif %}
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <label class="form-label text-muted mb-1">Trọng lượng</label>
+                                <div class="fw-bold">{{ order.weight }} gram</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-4">
+                                <label class="form-label text-muted mb-1">Giá vàng</label>
+                                <div class="fw-bold">{{ "{:,.0f}".format(order.gold_price) }} VNĐ/gram</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-money-bill-wave me-2"></i>Chi phí
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center py-2">
+                        <div>Chi phí vàng</div>
+                        <div class="fw-bold">{{ "{:,.0f}".format(order.gold_price * order.weight) }} VNĐ</div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-2">
+                        <div>Tiền công</div>
+                        <div class="fw-bold">{{ "{:,.0f}".format(order.labor_cost) }} VNĐ</div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-2">
+                        <div>Tiền đá</div>
+                        <div class="fw-bold">{{ "{:,.0f}".format(order.stone_cost) }} VNĐ</div>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between align-items-center py-2">
+                        <div class="fs-5 fw-bold">Tổng chi phí</div>
+                        <div class="fs-5 fw-bold text-primary">{{ "{:,.0f}".format(order.total_cost) }} VNĐ</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history me-2"></i>Lịch sử trạng thái
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="timeline">
+                        {% for status in status_history %}
+                            <div class="timeline-item">
+                                <div class="timeline-marker 
+                                    {% if loop.first %}bg-primary
+                                    {% elif status.status == 'completed' %}bg-success
+                                    {% elif status.status == 'in_progress' %}bg-warning
+                                    {% else %}bg-secondary{% endif %}">
+                                </div>
+                                <div class="timeline-content">
+                                    <div class="timeline-heading">
+                                        <h6 class="mb-0">
+                                            {% if status.status == 'completed' %}Hoàn thành
+                                            {% elif status.status == 'in_progress' %}Đang xử lý
+                                            {% elif status.status == 'pending_approval' %}Chờ xác nhận
+                                            {% else %}{{ status.status }}{% endif %}
+                                        </h6>
+                                        <small class="text-muted">{{ status.created_at.strftime('%d/%m/%Y %H:%M') }}</small>
+                                    </div>
+                                    {% if status.notes %}
+                                        <div class="timeline-body">
+                                            {{ status.notes }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            {% if current_user.role in ['admin', 'sales_staff'] %}
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">
+                        <i class="fas fa-tasks me-2"></i>Cập nhật trạng thái
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form action="{{ url_for('update_order_status', order_id=order.id) }}" method="POST">
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Trạng thái mới</label>
+                            <select class="form-select" id="status" name="status" required>
+                                <option value="pending_approval">Chờ xác nhận</option>
+                                <option value="in_progress">Đang xử lý</option>
+                                <option value="completed">Hoàn thành</option>
+                                <option value="cancelled">Hủy</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="notes" class="form-label">Ghi chú</label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="fas fa-save me-2"></i>Cập nhật trạng thái
+                        </button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.order-detail-header {
+    padding: 20px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    margin-bottom: 30px;
+}
+
+.order-status {
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border-radius: 30px;
+}
+
+.timeline {
+    position: relative;
+    padding: 20px 0;
+}
+
+.timeline-item {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.timeline-marker {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    margin-right: 15px;
+    margin-top: 5px;
+}
+
+.timeline-content {
+    flex-grow: 1;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.timeline-item:last-child .timeline-content {
+    border-bottom: none;
+}
+
+.timeline-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.timeline-body {
+    color: #6c757d;
+    font-size: 0.9rem;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Tạo đơn hàng mới</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <form method="POST">
+            <div class="card">
+                <div class="card-header">
+                    <h4>Thông tin đơn hàng</h4>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label for="design_template_id" class="form-label">Mẫu thiết kế (tùy chọn)</label>
+                        <select class="form-select" id="design_template_id" name="design_template_id">
+                            <option value="">-- Chọn mẫu thiết kế hoặc để trống để thiết kế riêng --</option>
+                            {% for design in designs %}
+                            <option value="{{ design.id }}" data-labor="{{ design.labor_cost }}" data-stone="{{ design.stone_cost }}">
+                                {{ design.name }} (Tiền công: {{ "{:,.0f}".format(design.labor_cost) }} VNĐ)
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="custom_design_desc" class="form-label">Mô tả thiết kế riêng</label>
+                        <textarea class="form-control" id="custom_design_desc" name="custom_design_desc" rows="4" placeholder="Nhập mô tả chi tiết về thiết kế mong muốn..."></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="weight" class="form-label">Trọng lượng vàng dự kiến (gram) *</label>
+                        <input type="number" class="form-control" id="weight" name="weight" step="0.01" min="0.1" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Tạo đơn hàng</button>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Hủy</a>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Thông tin giá</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Công thức tính giá:</strong></p>
+                <p>Giá vốn = (Giá vàng × Trọng lượng) + Tiền công + Tiền đá</p>
+                <hr>
+                <p class="text-muted small">
+                    * Giá cuối cùng sẽ được báo giá chính xác sau khi nhân viên kinh doanh xem xét yêu cầu của bạn.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const designSelect = document.getElementById('design_template_id');
+    const customDesc = document.getElementById('custom_design_desc');
+    
+    designSelect.addEventListener('change', function() {
+        if (this.value) {
+            customDesc.required = false;
+            customDesc.placeholder = 'Có thể thêm yêu cầu đặc biệt...';
+        } else {
+            customDesc.required = true;
+            customDesc.placeholder = 'Nhập mô tả chi tiết về thiết kế mong muốn...';
+        }
+    });
+});
+</script>
+{% endblock %}

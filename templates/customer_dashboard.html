@@ -1,0 +1,292 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.dashboard-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.stats-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    border: none;
+    text-align: center;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+}
+
+.stats-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #667eea;
+    display: block;
+}
+
+.stats-label {
+    color: #666;
+    font-size: 1rem;
+}
+
+.order-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.order-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.order-header {
+    display: flex;
+    justify-content: between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.order-id {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.status-badge {
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+}
+
+.status-pending { background: #fff3cd; color: #856404; }
+.status-approved { background: #d4edda; color: #155724; }
+.status-in_production { background: #d1ecf1; color: #0c5460; }
+.status-completed { background: #d1ecf1; color: #0c5460; }
+.status-cancelled { background: #f8d7da; color: #721c24; }
+
+.price-tag {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #28a745;
+}
+
+.btn-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 25px;
+    padding: 12px 30px;
+    color: white;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    color: white;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    color: #ddd;
+    margin-bottom: 20px;
+}
+</style>
+
+<!-- Dashboard Header -->
+<div class="dashboard-header">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h1 class="mb-2">👋 Chào mừng, {{ current_user.username }}!</h1>
+            <p class="mb-0 opacity-75">Quản lý đơn hàng gia công trang sức của bạn</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ url_for('new_order') }}" class="btn btn-light btn-lg">
+                <i class="fas fa-plus me-2"></i>Tạo đơn hàng mới
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="stats-card">
+            <span class="stats-number">{{ orders|length }}</span>
+            <div class="stats-label">Tổng đơn hàng</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stats-card">
+            <span class="stats-number">{{ orders|selectattr("status", "equalto", "pending")|list|length }}</span>
+            <div class="stats-label">Đang chờ</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stats-card">
+            <span class="stats-number">{{ orders|selectattr("status", "equalto", "completed")|list|length }}</span>
+            <div class="stats-label">Hoàn thành</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stats-card">
+            <span class="stats-number">{{ "{:,.0f}".format((orders|sum(attribute="total_cost")) or 0) }}</span>
+            <div class="stats-label">Tổng giá trị (VNĐ)</div>
+        </div>
+    </div>
+</div>
+
+<!-- Orders List -->
+{% if orders %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h3><i class="fas fa-list-alt me-2"></i>Đơn hàng của tôi</h3>
+    <div class="btn-group" role="group">
+        <button type="button" class="btn btn-outline-secondary active" onclick="showAll()">Tất cả</button>
+        <button type="button" class="btn btn-outline-secondary" onclick="filterStatus('pending')">Chờ duyệt</button>
+        <button type="button" class="btn btn-outline-secondary" onclick="filterStatus('approved')">Đã duyệt</button>
+        <button type="button" class="btn btn-outline-secondary" onclick="filterStatus('completed')">Hoàn thành</button>
+    </div>
+</div>
+
+<div class="row">
+    {% for order in orders %}
+    <div class="col-md-6 mb-4 order-item" data-status="{{ order.status }}">
+        <div class="order-card">
+            <div class="order-header">
+                <div class="order-id">#{{ order.id }}</div>
+                <span class="status-badge status-{{ order.status }}">
+                    {% if order.status == 'pending' %}
+                        <i class="fas fa-clock me-1"></i>Chờ duyệt
+                    {% elif order.status == 'approved' %}
+                        <i class="fas fa-check me-1"></i>Đã duyệt
+                    {% elif order.status == 'in_production' %}
+                        <i class="fas fa-cog me-1"></i>Đang gia công
+                    {% elif order.status == 'completed' %}
+                        <i class="fas fa-check-circle me-1"></i>Hoàn thành
+                    {% else %}
+                        <i class="fas fa-info-circle me-1"></i>{{ order.status }}
+                    {% endif %}
+                </span>
+            </div>
+            
+            <div class="order-content">
+                <h5 class="mb-2">
+                    {% if order.design_template %}
+                        <i class="fas fa-gem me-2"></i>{{ order.design_template.name }}
+                    {% else %}
+                        <i class="fas fa-pencil-ruler me-2"></i>Thiết kế riêng
+                    {% endif %}
+                </h5>
+                
+                {% if order.custom_design_desc %}
+                <p class="text-muted mb-2">{{ order.custom_design_desc[:80] }}{% if order.custom_design_desc|length > 80 %}...{% endif %}</p>
+                {% endif %}
+                
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <small class="text-muted">Trọng lượng:</small>
+                        <div><i class="fas fa-weight me-1"></i>{{ order.weight }}g</div>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted">Ngày tạo:</small>
+                        <div><i class="fas fa-calendar me-1"></i>{{ order.created_at.strftime('%d/%m/%Y') }}</div>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="price-tag">
+                        💰 {{ "{:,.0f}".format(order.total_cost) }} VNĐ
+                    </div>
+                    <a href="{{ url_for('view_order', order_id=order.id) }}" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-eye me-1"></i>Chi tiết
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-state-icon">
+        <i class="fas fa-shopping-cart"></i>
+    </div>
+    <h3>Chưa có đơn hàng nào</h3>
+    <p class="text-muted mb-4">Bạn chưa tạo đơn hàng nào. Hãy bắt đầu với đơn hàng đầu tiên!</p>
+    <a href="{{ url_for('new_order') }}" class="btn btn-gradient btn-lg">
+        <i class="fas fa-plus me-2"></i>Tạo đơn hàng đầu tiên
+    </a>
+</div>
+{% endif %}
+
+<script>
+function showAll() {
+    document.querySelectorAll('.order-item').forEach(item => {
+        item.style.display = 'block';
+    });
+    updateActiveButton(event.target);
+}
+
+function filterStatus(status) {
+    document.querySelectorAll('.order-item').forEach(item => {
+        if (item.dataset.status === status) {
+            item.style.display = 'block';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+    updateActiveButton(event.target);
+}
+
+function updateActiveButton(activeBtn) {
+    document.querySelectorAll('.btn-group .btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    activeBtn.classList.add('active');
+}
+
+function viewOrderDetails(orderId) {
+    window.location.href = `/order/${orderId}`;
+}
+
+// Add animation on load
+document.addEventListener('DOMContentLoaded', function() {
+    const cards = document.querySelectorAll('.order-card, .stats-card');
+    cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+            card.style.transition = 'all 0.5s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 100);
+    });
+});
+</script>
+{% endblock %}

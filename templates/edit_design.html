@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+.edit-design-header {
+    background: linear-gradient(135deg, #ff9f43 0%, #ff7e5f 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.form-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+}
+
+.current-image-container {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.current-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.no-image-placeholder {
+    width: 100%;
+    height: 200px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #adb5bd;
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.current-image-container:hover .image-overlay {
+    opacity: 1;
+}
+
+.form-label {
+    font-weight: 600;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #ff9f43 0%, #ff7e5f 100%);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 159, 67, 0.4);
+}
+
+.btn-cancel {
+    background: #f1f3f5;
+    color: #495057;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-cancel:hover {
+    background: #e9ecef;
+}
+</style>
+
+<!-- Edit Design Header -->
+<div class="edit-design-header">
+    <div class="row align-items-center">
+        <div class="col-md-8">
+            <h1 class="mb-2">
+                <i class="fas fa-edit me-3"></i>Chỉnh sửa mẫu thiết kế
+            </h1>
+            <p class="mb-0 opacity-75">Cập nhật thông tin cho mẫu thiết kế "{{ design.name }}"</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ url_for('admin') }}" class="btn btn-light">
+                <i class="fas fa-arrow-left me-2"></i>Quay lại
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Edit Form -->
+    <div class="col-md-12">
+        <div class="form-card">
+            <form method="POST" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <label for="name" class="form-label">
+                                <i class="fas fa-signature me-2"></i>Tên mẫu thiết kế
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="name" name="name" value="{{ design.name }}" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="description" class="form-label">
+                                <i class="fas fa-align-left me-2"></i>Mô tả
+                            </label>
+                            <textarea class="form-control" id="description" name="description" rows="5">{{ design.description or '' }}</textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-image me-2"></i>Hình ảnh hiện tại
+                            </label>
+                            <div class="current-image-container">
+                                {% if design.image %}
+                                    <img src="{{ url_for('static', filename='uploads/' ~ design.image) }}" alt="{{ design.name }}" class="current-image">
+                                    <div class="image-overlay">
+                                        <button type="button" class="btn btn-danger" onclick="confirmRemoveImage()">
+                                            <i class="fas fa-trash me-2"></i>Xóa ảnh
+                                        </button>
+                                    </div>
+                                {% else %}
+                                    <div class="no-image-placeholder">
+                                        <i class="fas fa-gem"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            
+                            <label for="image" class="form-label">
+                                <i class="fas fa-upload me-2"></i>Tải lên ảnh mới
+                            </label>
+                            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                            <input type="hidden" name="remove_image" id="remove_image" value="0">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <label for="labor_cost" class="form-label">
+                                <i class="fas fa-hammer me-2"></i>Tiền công (VNĐ)
+                            </label>
+                            <input type="number" class="form-control form-control-lg" id="labor_cost" name="labor_cost" value="{{ design.labor_cost }}" required min="0">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <label for="stone_cost" class="form-label">
+                                <i class="fas fa-gem me-2"></i>Tiền đá (VNĐ)
+                            </label>
+                            <input type="number" class="form-control form-control-lg" id="stone_cost" name="stone_cost" value="{{ design.stone_cost }}" required min="0">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-end gap-3 mt-4">
+                    <a href="{{ url_for('admin') }}" class="btn btn-cancel">
+                        <i class="fas fa-times me-2"></i>Hủy bỏ
+                    </a>
+                    <button type="submit" class="btn btn-submit">
+                        <i class="fas fa-save me-2"></i>Lưu thay đổi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function confirmRemoveImage() {
+    if (confirm('Bạn có chắc chắn muốn xóa ảnh này không?')) {
+        document.getElementById('remove_image').value = '1';
+        document.querySelector('.current-image-container').innerHTML = `
+            <div class="no-image-placeholder">
+                <i class="fas fa-gem"></i>
+            </div>
+        `;
+    }
+}
+</script>
+{% endblock %}
